@@ -1,4 +1,4 @@
-package domain.valueObject;
+package com.food.ordering.management.domain.valueObject;
 
 public enum OrderStatus {
     PENDING,

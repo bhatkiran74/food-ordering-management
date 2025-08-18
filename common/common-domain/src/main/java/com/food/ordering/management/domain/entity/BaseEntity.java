@@ -1,4 +1,4 @@
-package domain.entity;
+package com.food.ordering.management.domain.entity;
 
 import java.util.Objects;
 
