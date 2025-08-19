@@ -2,10 +2,13 @@ package com.food.ordering.management.order.service.domain.entity;
 
 import com.food.ordering.management.domain.entity.AggregateRoot;
 import com.food.ordering.management.domain.valueObject.*;
+import com.food.ordering.management.order.service.domain.exception.OrderDomainException;
+import com.food.ordering.management.order.service.domain.valueObject.OrderItemId;
 import com.food.ordering.management.order.service.domain.valueObject.StreetAddress;
 import com.food.ordering.management.order.service.domain.valueObject.TrackingId;
 
 import java.util.List;
+import java.util.UUID;
 
 public class Order extends AggregateRoot<OrderId> {
 
@@ -28,6 +31,64 @@ public class Order extends AggregateRoot<OrderId> {
         trackingId = builder.trackingId;
         status = builder.status;
         failureMessage = builder.failureMessage;
+    }
+
+    public void initializeOrder(){
+
+        setId(new OrderId(UUID.randomUUID()));
+        trackingId = new TrackingId(UUID.randomUUID());
+
+        status = OrderStatus.PENDING;
+        initializeOrderItems();
+
+
+    }
+
+    public void validateOrder(){
+
+        validateInitialOrder();
+        validateTotalPrice();
+        validateItemsPrice();
+
+    }
+
+    private void validateItemsPrice() {
+        Money orderItemsTotal = items.stream().map(item -> {
+            validateItemPrice(item);
+
+            return item.getSubTotal();
+        }).reduce(Money.ZERO, Money::add);
+
+        if (!price.equals(orderItemsTotal)){
+            throw new OrderDomainException("Order Total price not matching");
+        }
+    }
+
+    private void validateItemPrice(OrderItem item) {
+        if (!item.isPriceValid()){
+            throw new OrderDomainException("Order Item price: "+price.getAmount()+" is not equal to order items total"+
+                    item.getProduct().getId().getValue()
+                    );
+        }
+    }
+
+    private void validateTotalPrice() {
+        if (price ==null || price.isGreaterThanZero()){
+            throw new OrderDomainException("Total price must be greater than ZERO");
+        }
+    }
+
+    void validateInitialOrder(){
+        if (status !=null || getId() !=null){
+            throw new OrderDomainException("Order is not in correct state for initialization");
+        }
+    }
+
+    private void initializeOrderItems() {
+        long itemId = 1;
+        for (OrderItem item : items) {
+            item.initializeOrderItem(super.getId(), new OrderItemId(itemId++));
+        }
     }
 
 
