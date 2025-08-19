@@ -22,7 +22,7 @@ public class Order extends AggregateRoot<OrderId> {
     private List<String> failureMessage;
 
     private Order(Builder builder) {
-        super.setId( builder.orderId);
+        super.setId(builder.orderId);
         customerId = builder.customerId;
         restorantId = builder.restorantId;
         deliverAddress = builder.deliverAddress;
@@ -33,7 +33,7 @@ public class Order extends AggregateRoot<OrderId> {
         failureMessage = builder.failureMessage;
     }
 
-    public void initializeOrder(){
+    public void initializeOrder() {
 
         setId(new OrderId(UUID.randomUUID()));
         trackingId = new TrackingId(UUID.randomUUID());
@@ -44,13 +44,56 @@ public class Order extends AggregateRoot<OrderId> {
 
     }
 
-    public void validateOrder(){
-
+    public void validateOrder() {
         validateInitialOrder();
         validateTotalPrice();
         validateItemsPrice();
-
     }
+
+
+    public void pay() {
+        if (status != OrderStatus.PENDING) {
+            throw new OrderDomainException("Order is not correct state for pay operation");
+        }
+        status = OrderStatus.PAID;
+    }
+
+    public void approve() {
+        if (status != OrderStatus.PAID) {
+            throw new OrderDomainException("Order is not correct state for approve operation");
+        }
+        status = OrderStatus.APPROVED;
+    }
+
+    public void initCancle(List<String> failureMessage) {
+        if (status != OrderStatus.PAID) {
+            throw new OrderDomainException("Order is not correct state for initCancle operation");
+        }
+        status = OrderStatus.CANCELLING;
+
+        updateFailureMessage(failureMessage);
+    }
+
+    public void cancle(List<String> failureMessage) {
+
+        if (!(status == OrderStatus.CANCELLING || status == OrderStatus.PENDING)) {
+            throw new OrderDomainException("Order is not correct state for cancle operation");
+        }
+
+        status = OrderStatus.CANCELED;
+        updateFailureMessage(failureMessage);
+    }
+
+    private void updateFailureMessage(List<String> failureMessage) {
+        if (this.failureMessage != null && failureMessage != null) {
+            this.failureMessage.addAll(failureMessage.stream().filter(message -> !message.isEmpty()).toList());
+        }
+
+        if (this.failureMessage == null) {
+            this.failureMessage = failureMessage;
+        }
+    }
+
 
     private void validateItemsPrice() {
         Money orderItemsTotal = items.stream().map(item -> {
@@ -59,27 +102,27 @@ public class Order extends AggregateRoot<OrderId> {
             return item.getSubTotal();
         }).reduce(Money.ZERO, Money::add);
 
-        if (!price.equals(orderItemsTotal)){
+        if (!price.equals(orderItemsTotal)) {
             throw new OrderDomainException("Order Total price not matching");
         }
     }
 
     private void validateItemPrice(OrderItem item) {
-        if (!item.isPriceValid()){
-            throw new OrderDomainException("Order Item price: "+price.getAmount()+" is not equal to order items total"+
+        if (!item.isPriceValid()) {
+            throw new OrderDomainException("Order Item price: " + price.getAmount() + " is not equal to order items total" +
                     item.getProduct().getId().getValue()
-                    );
+            );
         }
     }
 
     private void validateTotalPrice() {
-        if (price ==null || price.isGreaterThanZero()){
+        if (price == null || price.isGreaterThanZero()) {
             throw new OrderDomainException("Total price must be greater than ZERO");
         }
     }
 
-    void validateInitialOrder(){
-        if (status !=null || getId() !=null){
+    void validateInitialOrder() {
+        if (status != null || getId() != null) {
             throw new OrderDomainException("Order is not in correct state for initialization");
         }
     }
