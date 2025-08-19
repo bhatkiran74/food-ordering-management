@@ -6,10 +6,12 @@ import com.food.ordering.management.order.service.domain.exception.OrderDomainEx
 import com.food.ordering.management.order.service.domain.valueObject.OrderItemId;
 import com.food.ordering.management.order.service.domain.valueObject.StreetAddress;
 import com.food.ordering.management.order.service.domain.valueObject.TrackingId;
+import lombok.Getter;
 
 import java.util.List;
 import java.util.UUID;
 
+@Getter
 public class Order extends AggregateRoot<OrderId> {
 
     private final CustomerId customerId;
@@ -20,6 +22,8 @@ public class Order extends AggregateRoot<OrderId> {
     private TrackingId trackingId;
     private OrderStatus status;
     private List<String> failureMessage;
+
+
 
     private Order(Builder builder) {
         super.setId(builder.orderId);
