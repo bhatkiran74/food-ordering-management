@@ -23,6 +23,15 @@ public class StreetAddress {
         this.postelCode = postelCode;
     }
 
+    public StreetAddress(UUID id, String street1, String city, String postelCode) {
+        this.id = id;
+        Street1 = street1;
+        this.city = city;
+        this.postelCode = postelCode;
+    }
+
+
+
 
     public UUID getId() {
         return id;
