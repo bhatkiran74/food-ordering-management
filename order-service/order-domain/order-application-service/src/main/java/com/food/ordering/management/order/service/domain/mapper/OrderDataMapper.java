@@ -59,8 +59,11 @@ public class OrderDataMapper {
     private StreetAddress orderAddressToStreetAddress(@NotNull OrderAddress address) {
         return new StreetAddress(
                 UUID.randomUUID(),
-                address.getStreet(),
+                address.getStreet1(),
+                address.getStreet2(),
+                address.getStreet3(),
                 address.getPostalCode(),
+                address.getState(),
                 address.getCity()
         );
     }
