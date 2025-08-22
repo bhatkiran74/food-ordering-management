@@ -14,7 +14,17 @@ public class OrderAddress {
 
     @NotNull
     @Max(value = 50)
-    private final String street;
+    private final String street1;
+
+
+    @NotNull
+    @Max(value = 50)
+    private final String street2;
+
+
+    @NotNull
+    @Max(value = 50)
+    private final String street3;
 
     @NotNull
     @Max(value = 10)
@@ -23,4 +33,8 @@ public class OrderAddress {
     @NotNull
     @Max(value = 50)
     private final String city;
+
+    @NotNull
+    @Max(value = 50)
+    private final String state;
 }
