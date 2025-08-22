@@ -8,6 +8,7 @@ import com.food.ordering.management.domain.valueObject.RestorantId;
 import com.food.ordering.management.order.service.domain.dto.create.CreateOrderCommand;
 import com.food.ordering.management.order.service.domain.dto.create.CreateOrderResponse;
 import com.food.ordering.management.order.service.domain.dto.create.OrderAddress;
+import com.food.ordering.management.order.service.domain.dto.track.TrackOrderResponse;
 import com.food.ordering.management.order.service.domain.entity.Order;
 import com.food.ordering.management.order.service.domain.entity.OrderItem;
 import com.food.ordering.management.order.service.domain.entity.Product;
@@ -24,6 +25,15 @@ import java.util.stream.Collectors;
 @Component
 public class OrderDataMapper {
 
+
+    public TrackOrderResponse orderToTrackOrderResponse(Order order){
+
+        return TrackOrderResponse.builder()
+                .orderTrackingId(order.getTrackingId().getValue())
+                .status(order.getStatus())
+                .failureMessage(order.getFailureMessage())
+                .build();
+    }
 
     public Restaurant createOrderCommandToRestaurant(CreateOrderCommand createOrderCommand){
         return Restaurant.Builder.builder()
@@ -68,10 +78,11 @@ public class OrderDataMapper {
         );
     }
 
-    public CreateOrderResponse orderToCreateOrderResponse(Order order){
+    public CreateOrderResponse orderToCreateOrderResponse(Order order, String message){
         return CreateOrderResponse.builder()
                 .orderTrackingId(order.getTrackingId().getValue())
                 .status(order.getStatus())
+                .message(message)
                 .build();
     }
 }
