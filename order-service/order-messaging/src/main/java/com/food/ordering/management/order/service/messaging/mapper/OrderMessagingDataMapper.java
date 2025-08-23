@@ -1,6 +1,10 @@
 package com.food.ordering.management.order.service.messaging.mapper;
 
+import com.food.ordering.management.domain.valueObject.OrderApprovalStatus;
+import com.food.ordering.management.domain.valueObject.PaymentStatus;
 import com.food.ordering.management.kafka.order.avro.model.*;
+import com.food.ordering.management.order.service.domain.dto.message.PaymentResponse;
+import com.food.ordering.management.order.service.domain.dto.message.RestaurantApprovalResponse;
 import com.food.ordering.management.order.service.domain.entity.Order;
 import com.food.ordering.management.order.service.domain.event.OrderCancelledEvent;
 import com.food.ordering.management.order.service.domain.event.OrderCreateEvent;
@@ -70,7 +74,31 @@ public class OrderMessagingDataMapper {
     }
 
 
+    public PaymentResponse paymentResponseAvroModelToPaymentResponse(PaymentResponseAvroModel paymentResponseAvroModel) {
 
+    return PaymentResponse.builder()
+            .id(paymentResponseAvroModel.getId().toString())
+            .sagaId(null)
+            .paymentId(paymentResponseAvroModel.getPaymentId().toString())
+            .customerId(paymentResponseAvroModel.getCustomerId().toString())
+            .orderId(paymentResponseAvroModel.getOrderId().toString())
+            .price(paymentResponseAvroModel.getPrice())
+            .createdAt(paymentResponseAvroModel.getCreatedAt())
+            .status(PaymentStatus.valueOf(paymentResponseAvroModel.getPaymentStatus().name()))
+            .failureMessage(paymentResponseAvroModel.getFailureMessages())
+            .build();
+    }
 
+    public RestaurantApprovalResponse approvalResponseAvroModelToApprovalResponse(RestaurantApprovalResponseAvroModel restaurantApprovalResponseAvroModel ) {
 
+        return RestaurantApprovalResponse.builder()
+                .id(restaurantApprovalResponseAvroModel.getId().toString())
+                .sagaId(null)
+                .orderId(restaurantApprovalResponseAvroModel.getOrderId().toString())
+                .restaurantId(restaurantApprovalResponseAvroModel.getRestaurantId().toString())
+                .createdAt(restaurantApprovalResponseAvroModel.getCreatedAt())
+                .orderApprovalStatus(OrderApprovalStatus.valueOf(restaurantApprovalResponseAvroModel.getOrderApprovalStatus().name()))
+                .failureMessage(restaurantApprovalResponseAvroModel.getFailureMessages())
+                .build();
+    }
 }
