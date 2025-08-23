@@ -7,7 +7,7 @@ import java.util.List;
 
 public class Restaurant extends AggregateRoot<RestorantId> {
     private final List<Product> products;
-    private boolean active;
+    private Boolean active;
 
     private Restaurant(Builder builder) {
         super.setId(builder.restorantId);
@@ -46,7 +46,7 @@ public class Restaurant extends AggregateRoot<RestorantId> {
             return this;
         }
 
-        public Builder active(boolean val) {
+        public Builder active(Boolean val) {
             active = val;
             return this;
         }
