@@ -88,6 +88,12 @@
 
             <dependency>
                 <groupId>com.food.ordering.management</groupId>
+                <artifactId>common-application</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.food.ordering.management</groupId>
                 <artifactId>common</artifactId>
                 <version>${project.version}</version>
             </dependency>
