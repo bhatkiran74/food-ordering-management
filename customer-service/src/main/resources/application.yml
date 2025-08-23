@@ -1,0 +1,28 @@
+server:
+  port: 8184
+
+
+logging:
+  level:
+    com.food.ordering.management: DEBUG
+
+
+spring:
+  jpa:
+    open-in-view: false
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:3306/customer
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  sql:
+    init:
+      mode: always
+      continue-on-error: false

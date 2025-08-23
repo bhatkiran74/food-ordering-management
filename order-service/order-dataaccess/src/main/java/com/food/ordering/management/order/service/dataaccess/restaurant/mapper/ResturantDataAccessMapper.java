@@ -7,11 +7,14 @@ import com.food.ordering.management.order.service.dataaccess.restaurant.entity.R
 import com.food.ordering.management.order.service.dataaccess.restaurant.exception.RestaurantDataAccessException;
 import com.food.ordering.management.order.service.domain.entity.Product;
 import com.food.ordering.management.order.service.domain.entity.Restaurant;
+import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+
+@Component
 public class ResturantDataAccessMapper {
 
 

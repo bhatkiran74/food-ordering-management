@@ -9,10 +9,13 @@ import com.food.ordering.management.order.service.domain.entity.Order;
 import com.food.ordering.management.order.service.domain.event.OrderCancelledEvent;
 import com.food.ordering.management.order.service.domain.event.OrderCreateEvent;
 import com.food.ordering.management.order.service.domain.event.OrderPaidEvent;
+import org.springframework.stereotype.Component;
 
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+
+@Component
 public class OrderMessagingDataMapper {
 
 

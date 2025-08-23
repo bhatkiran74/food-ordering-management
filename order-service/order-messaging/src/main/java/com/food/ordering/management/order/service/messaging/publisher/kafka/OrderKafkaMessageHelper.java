@@ -3,9 +3,11 @@ package com.food.ordering.management.order.service.messaging.publisher.kafka;
 import com.food.ordering.management.kafka.order.avro.model.PaymentRequestAvroModel;
 import org.apache.kafka.clients.producer.RecordMetadata;
 import org.springframework.kafka.support.SendResult;
+import org.springframework.stereotype.Component;
 
 import java.util.function.BiConsumer;
 
+@Component
 public class OrderKafkaMessageHelper {
 
 

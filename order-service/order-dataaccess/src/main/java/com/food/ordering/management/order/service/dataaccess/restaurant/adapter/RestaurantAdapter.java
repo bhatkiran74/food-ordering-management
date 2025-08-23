@@ -28,7 +28,7 @@ public class RestaurantAdapter implements RestaurantRepository {
         List<UUID> restaurantProducts = resturantDataAccessMapper.restaurantToRestaurantProducts(restaurant);
 
         Optional<List<RestaurantEntity>> restaurantEntities =
-                restaurantJpaRepository.findByResturantIdAndProductsIdIn(restaurant.getId().getValue(), restaurantProducts);
+                restaurantJpaRepository.findByRestaurantIdAndProductIdIn(restaurant.getId().getValue(), restaurantProducts);
 
         return restaurantEntities.map(resturantDataAccessMapper::restaurantEntityToRestaurant);
     }
