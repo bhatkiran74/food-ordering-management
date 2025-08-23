@@ -15,7 +15,7 @@ import java.util.UUID;
 public class Order extends AggregateRoot<OrderId> {
 
     private final CustomerId customerId;
-    private final RestorantId restorantId;
+    private final RestaurantId restaurantId;
     private final StreetAddress deliverAddress;
     private final Money price;
     private final List<OrderItem> items;
@@ -28,7 +28,7 @@ public class Order extends AggregateRoot<OrderId> {
     private Order(Builder builder) {
         super.setId(builder.orderId);
         customerId = builder.customerId;
-        restorantId = builder.restorantId;
+        restaurantId = builder.restaurantId;
         deliverAddress = builder.deliverAddress;
         price = builder.price;
         items = builder.items;
@@ -142,7 +142,7 @@ public class Order extends AggregateRoot<OrderId> {
     public static final class Builder {
         private OrderId orderId;
         private CustomerId customerId;
-        private RestorantId restorantId;
+        private RestaurantId restaurantId;
         private StreetAddress deliverAddress;
         private Money price;
         private List<OrderItem> items;
@@ -167,8 +167,8 @@ public class Order extends AggregateRoot<OrderId> {
             return this;
         }
 
-        public Builder restorantId(RestorantId val) {
-            restorantId = val;
+        public Builder restorantId(RestaurantId val) {
+            restaurantId = val;
             return this;
         }
 

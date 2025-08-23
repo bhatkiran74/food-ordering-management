@@ -2,7 +2,7 @@ package com.food.ordering.management.order.service.dataaccess.restaurant.mapper;
 
 import com.food.ordering.management.domain.valueObject.Money;
 import com.food.ordering.management.domain.valueObject.ProductId;
-import com.food.ordering.management.domain.valueObject.RestorantId;
+import com.food.ordering.management.domain.valueObject.RestaurantId;
 import com.food.ordering.management.order.service.dataaccess.restaurant.entity.RestaurantEntity;
 import com.food.ordering.management.order.service.dataaccess.restaurant.exception.RestaurantDataAccessException;
 import com.food.ordering.management.order.service.domain.entity.Product;
@@ -35,7 +35,7 @@ public class ResturantDataAccessMapper {
 
 
         return Restaurant.Builder.builder()
-                .restorantId(new RestorantId(restaurantEntity.getRestaurantId()))
+                .restorantId(new RestaurantId(restaurantEntity.getRestaurantId()))
                 .products(restaurantProducts)
                 .active(restaurantEntity.getRestaurantActive())
                 .build();

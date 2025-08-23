@@ -2,8 +2,8 @@ package com.food.ordering.management.domain.valueObject;
 
 import java.util.UUID;
 
-public class RestorantId extends BaseId<UUID>{
-    public RestorantId(UUID value) {
+public class RestaurantId extends BaseId<UUID>{
+    public RestaurantId(UUID value) {
         super(value);
     }
 }
