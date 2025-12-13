@@ -42,7 +42,7 @@ public class Order extends AggregateRoot<OrderId> {
         setId(new OrderId(UUID.randomUUID()));
         trackingId = new TrackingId(UUID.randomUUID());
 
-        status = OrderStatus.PENDING;
+        this.status = OrderStatus.PENDING;
         initializeOrderItems();
 
 
@@ -120,7 +120,7 @@ public class Order extends AggregateRoot<OrderId> {
     }
 
     private void validateTotalPrice() {
-        if (price == null || price.isGreaterThanZero()) {
+        if (price == null || !price.isGreaterThanZero()) {
             throw new OrderDomainException("Total price must be greater than ZERO");
         }
     }

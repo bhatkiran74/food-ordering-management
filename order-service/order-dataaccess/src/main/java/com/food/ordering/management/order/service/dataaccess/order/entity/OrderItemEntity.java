@@ -17,7 +17,7 @@ import java.util.UUID;
 @Builder
 @IdClass(OrderItemEntityId.class)
 @Entity
-@Table(name = "order_item")
+@Table(name = "order_items")
 public class OrderItemEntity {
 
     @Id

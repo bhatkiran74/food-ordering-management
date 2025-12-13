@@ -7,6 +7,8 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -29,7 +31,9 @@ public class OrderEntity {
     private UUID trackingId;
     private BigDecimal price;
 
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     @Enumerated(EnumType.STRING)
+    @Column(name = "order_status", columnDefinition = "order_status")
     private OrderStatus orderStatus;
     private String failureMessages;
 
