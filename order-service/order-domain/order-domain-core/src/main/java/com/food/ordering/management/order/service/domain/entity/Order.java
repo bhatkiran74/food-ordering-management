@@ -15,7 +15,7 @@ import java.util.UUID;
 public class Order extends AggregateRoot<OrderId> {
 
     private final CustomerId customerId;
-    private final RestorantId restorantId;
+    private final RestaurantId restaurantId;
     private final StreetAddress deliverAddress;
     private final Money price;
     private final List<OrderItem> items;
@@ -23,12 +23,12 @@ public class Order extends AggregateRoot<OrderId> {
     private OrderStatus status;
     private List<String> failureMessage;
 
-
+    public static final String FAILURE_MESSAGE_DELIMITER = ",";
 
     private Order(Builder builder) {
         super.setId(builder.orderId);
         customerId = builder.customerId;
-        restorantId = builder.restorantId;
+        restaurantId = builder.restaurantId;
         deliverAddress = builder.deliverAddress;
         price = builder.price;
         items = builder.items;
@@ -42,7 +42,7 @@ public class Order extends AggregateRoot<OrderId> {
         setId(new OrderId(UUID.randomUUID()));
         trackingId = new TrackingId(UUID.randomUUID());
 
-        status = OrderStatus.PENDING;
+        this.status = OrderStatus.PENDING;
         initializeOrderItems();
 
 
@@ -120,7 +120,7 @@ public class Order extends AggregateRoot<OrderId> {
     }
 
     private void validateTotalPrice() {
-        if (price == null || price.isGreaterThanZero()) {
+        if (price == null || !price.isGreaterThanZero()) {
             throw new OrderDomainException("Total price must be greater than ZERO");
         }
     }
@@ -142,7 +142,7 @@ public class Order extends AggregateRoot<OrderId> {
     public static final class Builder {
         private OrderId orderId;
         private CustomerId customerId;
-        private RestorantId restorantId;
+        private RestaurantId restaurantId;
         private StreetAddress deliverAddress;
         private Money price;
         private List<OrderItem> items;
@@ -167,8 +167,8 @@ public class Order extends AggregateRoot<OrderId> {
             return this;
         }
 
-        public Builder restorantId(RestorantId val) {
-            restorantId = val;
+        public Builder restorantId(RestaurantId val) {
+            restaurantId = val;
             return this;
         }
 

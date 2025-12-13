@@ -38,8 +38,12 @@ public class OrderCreateCommandHandler {
 
     public CreateOrderResponse createOrder(CreateOrderCommand createOrderCommand) {
         OrderCreateEvent orderCreatedEvent = orderCreateHelper.persistOrder(createOrderCommand);
-        log.info("Order with id: {} created successfully", orderCreatedEvent.getOrder().getId().getValue());
-        orderCreatedPaymentRequestMessagePublisher.publish(orderCreatedEvent);
+
+        log.info("Order with id: {} => created successfully", orderCreatedEvent.getOrder().getId().getValue());
+
+        System.out.println(orderCreatedEvent+"=>>>>>");
+//        orderCreatedPaymentRequestMessagePublisher.publish(orderCreatedEvent);
+
         return orderDataMapper.orderToCreateOrderResponse(orderCreatedEvent.getOrder(),
                 "Order created successfully");
     }

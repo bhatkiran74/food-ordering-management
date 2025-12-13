@@ -49,7 +49,8 @@ public class OrderCreateHelper {
         Restaurant restaurant = checkRestaurant(createOrderCommand);
         Order order = orderDataMapper.createOrderCommandToOrder(createOrderCommand);
         OrderCreateEvent orderCreateEvent = orderDomainService.validateAndInitiateOrder(order, restaurant);
-        saveOrder(order);
+        Order order1 = saveOrder(order);
+        System.out.println(order1);
         log.info("Order with id: {} created successfully", orderCreateEvent.getOrder().getId().getValue());
         return orderCreateEvent;
     }

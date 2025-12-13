@@ -4,7 +4,7 @@ package com.food.ordering.management.order.service.domain.mapper;
 import com.food.ordering.management.domain.valueObject.CustomerId;
 import com.food.ordering.management.domain.valueObject.Money;
 import com.food.ordering.management.domain.valueObject.ProductId;
-import com.food.ordering.management.domain.valueObject.RestorantId;
+import com.food.ordering.management.domain.valueObject.RestaurantId;
 import com.food.ordering.management.order.service.domain.dto.create.CreateOrderCommand;
 import com.food.ordering.management.order.service.domain.dto.create.CreateOrderResponse;
 import com.food.ordering.management.order.service.domain.dto.create.OrderAddress;
@@ -13,7 +13,6 @@ import com.food.ordering.management.order.service.domain.entity.Order;
 import com.food.ordering.management.order.service.domain.entity.OrderItem;
 import com.food.ordering.management.order.service.domain.entity.Product;
 import com.food.ordering.management.order.service.domain.entity.Restaurant;
-import com.food.ordering.management.order.service.domain.valueObject.OrderItemId;
 import com.food.ordering.management.order.service.domain.valueObject.StreetAddress;
 import jakarta.validation.constraints.NotNull;
 import org.springframework.stereotype.Component;
@@ -37,7 +36,7 @@ public class OrderDataMapper {
 
     public Restaurant createOrderCommandToRestaurant(CreateOrderCommand createOrderCommand){
         return Restaurant.Builder.builder()
-                .restorantId(new RestorantId(createOrderCommand.getRestaurantId()))
+                .restorantId(new RestaurantId(createOrderCommand.getRestaurantId()))
                 .products(createOrderCommand.getItems().stream().map(orderItem ->
                         new Product(new ProductId(orderItem.getProductId())))
                                 .collect(Collectors.toList())
@@ -48,7 +47,7 @@ public class OrderDataMapper {
     public Order createOrderCommandToOrder(CreateOrderCommand createOrderCommand){
         return Order.Builder.builder()
                 .customerId(new CustomerId(createOrderCommand.getCustomerId()))
-                .restorantId(new RestorantId(createOrderCommand.getRestaurantId()))
+                .restorantId(new RestaurantId(createOrderCommand.getRestaurantId()))
                 .deliverAddress(orderAddressToStreetAddress(createOrderCommand.getAddress()))
                 .price(new Money(createOrderCommand.getPrice()))
                 .items(orderItemsToOrderItemsEntities(createOrderCommand.getItems()))
